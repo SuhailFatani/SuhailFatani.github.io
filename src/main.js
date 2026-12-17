@@ -199,20 +199,6 @@ if (ghRects.length && !reduceMotion) {
   });
 }
 
-/* ---------- Design system demo: the behaviour file is read line by line ---------- */
-if (!reduceMotion) {
-  const ds = document.querySelector('.ds-demo');
-  const lines = ds ? [...ds.querySelectorAll('.ds-line')] : [];
-  const agentRows = ds ? [...ds.querySelectorAll('.ds-agent-row')] : [];
-  [...lines, ...agentRows].forEach((l) => { l.style.opacity = 0; });
-  onceInView(ds, () => {
-    createTimeline()
-      .add(lines, { opacity: [0, 1], x: [-6, 0], duration: 380, delay: stagger(90), ease: 'outQuart' })
-      .add(agentRows, { opacity: [0, 1], y: [6, 0], duration: 420, delay: stagger(260), ease: 'outQuart' }, '-=200');
-  });
-
-}
-
 /* ---------- Films: they play only while on screen ---------- */
 const loops = [...document.querySelectorAll('video[data-autoplay]')];
 if (!reduceMotion) {
@@ -253,6 +239,19 @@ window.addEventListener('message', (e) => {
 });
 window.addEventListener('resize', fitTower);
 fitTower();
+
+// The design system stage is drawn at 720 wide; narrower screens get it scaled down
+const dsBox = document.querySelector('.ds-frame');
+const dsFrame = dsBox?.querySelector('iframe');
+const fitDs = () => {
+  if (!dsFrame) return;
+  const k = Math.min(1, dsBox.clientWidth / 720);
+  dsFrame.style.width = k < 1 ? '720px' : '100%';
+  dsFrame.style.transform = k < 1 ? `scale(${k})` : '';
+  dsBox.style.height = k < 1 ? `${Math.ceil(440 * k)}px` : '';
+};
+window.addEventListener('resize', fitDs);
+fitDs();
 
 /* ---------- Load heavy things only when the visitor gets near them ---------- */
 const nearLoader = new IntersectionObserver((entries) => {

@@ -22,7 +22,7 @@ build.mjs      Bundles the JS (only the anime.js parts used) and writes the icon
 
 ## Tower sample page (`tower/`)
 
-`tower/` is compiled output only: a run page built from Nua Design System v3 components and the
+`tower/` is compiled output only: a run page (`index.html`) and an agent-components stage (`showcase.html`), built from Nua Design System v3 components and the
 design system's own synthetic examples. Its source lives outside this repo, in `../tower-island/`
 (the design system is private to Nua, so its source never goes into this public repo).
 Rebuild it with `cd ../tower-island && npm run build`.

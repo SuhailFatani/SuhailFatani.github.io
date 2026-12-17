@@ -131,7 +131,7 @@
       </div>
 
       <!-- Feature: the design system -->
-      <article class="feature reveal">
+      <article class="feature feature-stack reveal">
         <div class="feature-copy">
           <span class="eyebrow"><svg class="i"><use href="#i-layers"/></svg>Agent-first design system</span>
           <h3>Nua Design System v3</h3>
@@ -142,24 +142,8 @@
             <li><svg class="i"><use href="#i-bot"/></svg><span>An eval that scores how well Claude builds real Nua screens with it</span></li>
           </ul>
         </div>
-        <div class="ds-demo" aria-hidden="true">
-          <div class="ds-file">
-            <div class="ds-file-head"><span class="ds-dots"><i></i><i></i><i></i></span>finding-sheet.md</div>
-            <div class="ds-file-body">
-              <div class="ds-line ds-h">## Behaviour</div>
-              <div class="ds-line">One finding in a side sheet: how sure we are,</div>
-              <div class="ds-line">how to reproduce it, the <b>evidence</b>, the fix.</div>
-              <div class="ds-line ds-h">## When to use</div>
-              <div class="ds-line">A row in a findings table opens it.</div>
-              <div class="ds-line ds-h">## Rules</div>
-              <div class="ds-line"><span class="ds-rule">O-3</span> One primary action per view</div>
-              <div class="ds-line"><span class="ds-rule">W-6</span> Sentence case, never ALL CAPS</div>
-            </div>
-          </div>
-          <div class="ds-agent">
-            <div class="ds-agent-row"><span class="dot"></span>Agent · get_component("finding-sheet")</div>
-            <div class="ds-agent-row"><span class="dot"></span>Agent · check_code → 0 issues</div>
-          </div>
+        <div class="ds-frame">
+          <iframe data-src="tower/showcase.html" title="Nua Design System v3: the Thinking, Agent trace and Severity components, live" loading="lazy" height="440" tabindex="-1"></iframe>
         </div>
         <dl class="stats">
           <div><dt>Components</dt><dd data-count="94">94</dd></div>
