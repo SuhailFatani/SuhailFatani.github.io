@@ -300,7 +300,7 @@ document.querySelectorAll('.cert[data-img]').forEach((card) => {
   thumb.loading = 'lazy';
   card.prepend(thumb);
   card.addEventListener('click', () => {
-    const img = certViewer.querySelector('img');
+    const img = certViewer.querySelector('img') || certViewer.appendChild(document.createElement('img'));
     img.src = card.dataset.img;
     img.alt = card.dataset.title;
     certViewer.showModal();
