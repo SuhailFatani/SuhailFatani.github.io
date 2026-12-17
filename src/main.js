@@ -141,3 +141,101 @@ const spy = new IntersectionObserver((entries) => {
   });
 }, { rootMargin: '-45% 0px -50% 0px' });
 sections.forEach((s) => spy.observe(s));
+
+/* ---------- Run an animation once, the first time an element scrolls into view ---------- */
+const onceInView = (el, fn, margin = '0px 0px -12% 0px') => {
+  if (!el) return;
+  const io = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    fn();
+  }, { rootMargin: margin });
+  io.observe(el);
+};
+
+/* ---------- Numbers count up ---------- */
+const countUp = (els) => els.forEach((el) => {
+  const end = Number(el.dataset.count);
+  if (reduceMotion || !end) return;
+  const o = { v: 0 };
+  el.textContent = '0';
+  animate(o, {
+    v: end, duration: 1400, ease: 'outExpo',
+    onUpdate: () => { el.textContent = Math.round(o.v).toLocaleString('en'); },
+  });
+});
+document.querySelectorAll('.stats, .gh-stats').forEach((box) => {
+  onceInView(box, () => countUp([...box.querySelectorAll('[data-count]')]));
+});
+
+/* ---------- GitHub grid: squares appear column by column ---------- */
+const ghRects = [...document.querySelectorAll('.gh-grid rect')];
+if (ghRects.length && !reduceMotion) {
+  ghRects.forEach((r) => { r.style.opacity = 0; });
+  onceInView(document.querySelector('.gh-card'), () => {
+    animate(ghRects, {
+      opacity: [0, 1],
+      scale: [0.3, 1],
+      duration: 500,
+      delay: (el) => Number(el.dataset.c) * 22 + Math.random() * 60,
+      ease: 'outBack(1.4)',
+    });
+  });
+}
+
+/* ---------- Design system demo: the behaviour file is read line by line ---------- */
+if (!reduceMotion) {
+  const ds = document.querySelector('.ds-demo');
+  const lines = ds ? [...ds.querySelectorAll('.ds-line')] : [];
+  const agentRows = ds ? [...ds.querySelectorAll('.ds-agent-row')] : [];
+  [...lines, ...agentRows].forEach((l) => { l.style.opacity = 0; });
+  onceInView(ds, () => {
+    createTimeline()
+      .add(lines, { opacity: [0, 1], x: [-6, 0], duration: 380, delay: stagger(90), ease: 'outQuart' })
+      .add(agentRows, { opacity: [0, 1], y: [6, 0], duration: 420, delay: stagger(260), ease: 'outQuart' }, '-=200');
+  });
+
+  /* ---------- Tower demo: the trace runs, then the finding points at its evidence ---------- */
+  const tower = document.querySelector('.tower-demo');
+  if (tower) {
+    const bars = [...tower.querySelectorAll('.trace-bar b')];
+    const finding = tower.querySelector('.finding');
+    const evRow = tower.querySelector('.trace-row.is-evidence');
+    bars.forEach((b) => { b.style.transform = 'scaleX(0)'; });
+    finding.style.opacity = 0;
+    onceInView(tower, () => {
+      createTimeline()
+        .add(bars, { scaleX: [0, 1], duration: 520, delay: stagger(180), ease: 'outQuart' })
+        .add(finding, { opacity: [0, 1], y: [12, 0], duration: 600, ease: 'outQuart' }, '-=150')
+        .add(evRow, { backgroundColor: ['rgba(59,130,246,0.32)', 'rgba(59,130,246,0.10)'], duration: 900, ease: 'outQuad' }, '-=200')
+        .add(tower.querySelector('.evidence'), { borderLeftColor: ['#93c5fd', '#3b82f6'], duration: 900, ease: 'outQuad' }, '<<');
+    });
+  }
+}
+
+/* ---------- Films: loops play only while on screen; the main film plays on click ---------- */
+const loops = [...document.querySelectorAll('video[data-autoplay]')];
+if (!reduceMotion) {
+  const vio = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      const v = e.target;
+      if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else { v.pause(); }
+    });
+  }, { threshold: 0.35 });
+  loops.forEach((v) => vio.observe(v));
+} else {
+  loops.forEach((v) => { v.controls = true; });
+}
+
+document.querySelectorAll('.film-main').forEach((fig) => {
+  const v = fig.querySelector('video');
+  const btn = fig.querySelector('.film-play');
+  v.controls = false; // native controls appear once it plays
+  btn?.addEventListener('click', () => { v.play(); });
+  v.addEventListener('play', () => { fig.classList.add('is-playing'); v.controls = true; });
+  v.addEventListener('pause', () => { if (!v.seeking) fig.classList.remove('is-playing'); });
+});
+
+// On narrow screens the grid scrolls sideways: open it on the latest months
+const ghScroll = document.querySelector('.gh-scroll');
+if (ghScroll) ghScroll.scrollLeft = ghScroll.scrollWidth;
