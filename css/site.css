@@ -639,7 +639,7 @@ html.intro-on #intro {
   background: #000;
 }
 html.intro-on, html.intro-on body { overflow: hidden; }
-#intro .sig { width: min(78vw, 720px); height: auto; overflow: visible; }
+#intro .sig { width: min(64vw, 520px); height: auto; overflow: visible; }
 /* Each stroke has pathLength 1: hidden until it is drawn */
 #intro .sig path { stroke-dasharray: 1; stroke-dashoffset: 1; }
 #intro .sig circle { transform-box: fill-box; transform-origin: center; transform: scale(0); }
