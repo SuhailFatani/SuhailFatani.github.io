@@ -20,6 +20,21 @@ build.mjs      Bundles the JS (only the anime.js parts used) and writes the icon
 - Motion: edit `src/main.js`, then `npm install` (once) and `npm run build`.
 - Your photo: put `assets/avatar.jpg` (square, 256×256) and swap the `.avatar` div for the `<img>` noted in index.html.
 
+## Tower sample page (`tower/`)
+
+`tower/` is compiled output only: a run page built from Nua Design System v3 components and the
+design system's own synthetic examples. Its source lives outside this repo, in `../tower-island/`
+(the design system is private to Nua, so its source never goes into this public repo).
+Rebuild it with `cd ../tower-island && npm run build`.
+
+## Certificates
+
+Put each image in `assets/certs/` and add `data-img="assets/certs/<name>.jpg"` to its `.cert` button.
+
+## Refresh GitHub numbers
+
+`bash scripts/github.sh && npm run build`
+
 ## Performance
 
 6 requests, ~110 KB compressed in total: HTML, one CSS, one JS bundle (~27 KB gz), three font files.

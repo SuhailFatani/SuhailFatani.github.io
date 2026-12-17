@@ -15,7 +15,47 @@ const setTheme = (t) => {
   try { localStorage.setItem('theme', t); } catch (e) {}
 };
 setTheme(root.dataset.theme || 'dark');
-themeBtn?.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+/* Theme switch, as Nua Design System v3 does it: the new theme opens as a circle from the click,
+   320ms on --ease-grow, with the View Transitions API. Every other transition is held meanwhile,
+   so colors swap at once inside the circle. Reduced motion, or no view transitions: a plain switch. */
+let lastPointer = null;
+themeBtn?.addEventListener('pointerdown', (e) => { lastPointer = { x: e.clientX, y: e.clientY, at: performance.now() }; });
+const holdTransitions = () => {
+  const style = document.createElement('style');
+  style.textContent = '*,*::before,*::after{transition:none!important}';
+  document.head.appendChild(style);
+  return () => style.remove();
+};
+const syncFrame = (t) => {
+  try { document.querySelector('.tower-frame iframe')?.contentDocument?.documentElement.classList.toggle('dark', t !== 'light'); } catch (e) {}
+};
+themeBtn?.addEventListener('click', () => {
+  const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  const apply = () => { setTheme(next); syncFrame(next); };
+  if (typeof document.startViewTransition !== 'function' || reduceMotion) {
+    const release = holdTransitions();
+    apply();
+    getComputedStyle(document.body).getPropertyValue('color');
+    requestAnimationFrame(release);
+    return;
+  }
+  const box = themeBtn.getBoundingClientRect();
+  const p = lastPointer && performance.now() - lastPointer.at < 1000
+    ? lastPointer : { x: box.left + box.width / 2, y: box.top + box.height / 2 };
+  // The circle ends at the farthest corner, so it covers the whole screen
+  const r = Math.hypot(Math.max(p.x, innerWidth - p.x), Math.max(p.y, innerHeight - p.y));
+  root.style.setProperty('--reveal-x', `${p.x}px`);
+  root.style.setProperty('--reveal-y', `${p.y}px`);
+  root.style.setProperty('--reveal-r', `${r}px`);
+  root.setAttribute('data-theme-reveal', '');
+  const release = holdTransitions();
+  const t = document.startViewTransition(apply);
+  t.finished.finally(() => {
+    release();
+    root.removeAttribute('data-theme-reveal');
+    ['--reveal-x', '--reveal-y', '--reveal-r'].forEach((n) => root.style.removeProperty(n));
+  });
+});
 
 /* ---------- Smooth scroll ---------- */
 let lenis = null;
@@ -195,22 +235,6 @@ if (!reduceMotion) {
       .add(agentRows, { opacity: [0, 1], y: [6, 0], duration: 420, delay: stagger(260), ease: 'outQuart' }, '-=200');
   });
 
-  /* ---------- Tower demo: the trace runs, then the finding points at its evidence ---------- */
-  const tower = document.querySelector('.tower-demo');
-  if (tower) {
-    const bars = [...tower.querySelectorAll('.trace-bar b')];
-    const finding = tower.querySelector('.finding');
-    const evRow = tower.querySelector('.trace-row.is-evidence');
-    bars.forEach((b) => { b.style.transform = 'scaleX(0)'; });
-    finding.style.opacity = 0;
-    onceInView(tower, () => {
-      createTimeline()
-        .add(bars, { scaleX: [0, 1], duration: 520, delay: stagger(180), ease: 'outQuart' })
-        .add(finding, { opacity: [0, 1], y: [12, 0], duration: 600, ease: 'outQuart' }, '-=150')
-        .add(evRow, { backgroundColor: ['rgba(59,130,246,0.32)', 'rgba(59,130,246,0.10)'], duration: 900, ease: 'outQuad' }, '-=200')
-        .add(tower.querySelector('.evidence'), { borderLeftColor: ['#93c5fd', '#3b82f6'], duration: 900, ease: 'outQuad' }, '<<');
-    });
-  }
 }
 
 /* ---------- Films: they play only while on screen ---------- */
@@ -227,17 +251,59 @@ if (!reduceMotion) {
   loops.forEach((v) => { v.controls = true; });
 }
 
-// The intro plays muted; the Sound button turns its audio on and off
-document.querySelectorAll('.film-sound').forEach((btn) => {
-  const v = btn.closest('.film-frame').querySelector('video');
-  btn.addEventListener('click', () => {
-    v.muted = !v.muted;
-    if (!v.muted) { v.currentTime = 0; v.play().catch(() => {}); }
-    btn.setAttribute('aria-pressed', String(!v.muted));
-    btn.setAttribute('aria-label', v.muted ? 'Turn sound on' : 'Turn sound off');
-  });
-});
-
 // On narrow screens the grid scrolls sideways: open it on the latest months
 const ghScroll = document.querySelector('.gh-scroll');
 if (ghScroll) ghScroll.scrollLeft = ghScroll.scrollWidth;
+
+/* ---------- Tower frame: grows to the height of the page inside it. The design system is made for
+   wide screens, so below 760 the page renders at 760 and is scaled down to fit, like a preview. ---------- */
+const towerFrame = document.querySelector('.tower-frame iframe');
+const towerBox = document.querySelector('.tower-frame');
+const BASE_W = 760;
+let towerH = 640;
+const fitTower = () => {
+  if (!towerFrame) return;
+  const w = towerBox.clientWidth;
+  const k = w < BASE_W ? w / BASE_W : 1;
+  towerFrame.style.width = k < 1 ? `${BASE_W}px` : '100%';
+  towerFrame.style.transform = k < 1 ? `scale(${k})` : '';
+  towerFrame.style.height = `${towerH}px`;
+  towerBox.style.height = k < 1 ? `${Math.ceil(towerH * k)}px` : '';
+};
+window.addEventListener('message', (e) => {
+  if (e.origin !== location.origin || !towerFrame || e.source !== towerFrame.contentWindow) return;
+  const h = Number(e.data?.towerHeight);
+  if (h > 200) { towerH = Math.min(h, 1400); fitTower(); }
+});
+window.addEventListener('resize', fitTower);
+fitTower();
+
+/* ---------- Load heavy things only when the visitor gets near them ---------- */
+const nearLoader = new IntersectionObserver((entries) => {
+  entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    if (el.dataset.src) { el.src = el.dataset.src; delete el.dataset.src; }
+    if (el.dataset.poster) { el.poster = el.dataset.poster; delete el.dataset.poster; }
+    nearLoader.unobserve(el);
+  });
+}, { rootMargin: '600px 0px' });
+document.querySelectorAll('iframe[data-src], video[data-poster]').forEach((el) => nearLoader.observe(el));
+
+/* ---------- Certificates: a card with an image opens it large ---------- */
+const certViewer = document.querySelector('.cert-viewer');
+document.querySelectorAll('.cert[data-img]').forEach((card) => {
+  const thumb = document.createElement('img');
+  thumb.className = 'cert-thumb';
+  thumb.src = card.dataset.img;
+  thumb.alt = '';
+  thumb.loading = 'lazy';
+  card.prepend(thumb);
+  card.addEventListener('click', () => {
+    const img = certViewer.querySelector('img');
+    img.src = card.dataset.img;
+    img.alt = card.dataset.title;
+    certViewer.showModal();
+  });
+});
+certViewer?.addEventListener('click', (e) => { if (e.target === certViewer) certViewer.close(); });
