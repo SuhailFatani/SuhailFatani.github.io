@@ -148,12 +148,6 @@ img { display: block; max-width: 100%; }
   object-fit: cover;
 }
 
-.hire-me {
-  position: absolute; right: calc(100% + var(--sp-8)); bottom: 48px;
-  display: flex; flex-direction: column; align-items: flex-end;
-  font-family: var(--serif); font-style: italic; font-size: var(--fs-20);
-  color: var(--text-3); white-space: nowrap; transform: rotate(-8deg);
-}
 
 .status-pill {
   display: inline-flex; align-items: center; gap: var(--sp-8);
@@ -616,7 +610,6 @@ code { font-family: var(--mono); font-size: 0.9em; padding: 0 var(--sp-4); borde
   .banner { aspect-ratio: 2 / 1; }
   .hero-row { margin-top: -48px; padding: 0 var(--sp-8); }
   .avatar { width: 96px; height: 96px; font-size: var(--fs-30); }
-  .hire-me { display: none; }
   .role { font-size: var(--fs-16); }
   .location { margin-left: 0; }
   .projects { grid-template-columns: 1fr; }
