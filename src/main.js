@@ -88,13 +88,14 @@ const reveal = (els) => animate(els, {
 });
 
 const all = [...document.querySelectorAll('.reveal')];
-if (reduceMotion) {
-  all.forEach((el) => { el.style.opacity = 1; });
-} else {
+let pageStarted = false;
+const startPage = () => {
+  if (pageStarted) return;
+  pageStarted = true;
+  if (reduceMotion) { all.forEach((el) => { el.style.opacity = 1; }); return; }
   // Hero: banner and avatar first, then the text block
-  animate('.banner', { opacity: [0, 1], scale: [1.02, 1], duration: 900, ease: 'outQuart' });
-  animate('.hero-row', { opacity: [0, 1], y: [12, 0], duration: 700, delay: 150, ease: 'outQuart' });
-
+  animate('.banner', { opacity: [0, 1], scale: [1.03, 1], filter: ['blur(6px)', 'blur(0px)'], duration: 1000, ease: 'outQuart' });
+  animate('.hero-row', { opacity: [0, 1], y: [16, 0], duration: 800, delay: 180, ease: 'outQuart' });
   const io = new IntersectionObserver((entries) => {
     const batch = entries.filter((e) => e.isIntersecting).map((e) => e.target);
     if (!batch.length) return;
@@ -102,6 +103,61 @@ if (reduceMotion) {
     reveal(batch);
   }, { rootMargin: '0px 0px -8% 0px' });
   all.forEach((el) => io.observe(el));
+};
+
+/* ---------- Intro: the name is written by hand on black, then the page appears ----------
+   Once per visit (the head script decides before the first paint). A click, key or scroll skips it. */
+const introEl = document.getElementById('intro');
+if (introEl && root.classList.contains('intro-on')) {
+  const sigEl = introEl.querySelector('.sig');
+  const paths = [...introEl.querySelectorAll('.sig path')];
+  const dots = [...introEl.querySelectorAll('.sig circle')];
+  const total = paths.reduce((a, p) => a + Number(p.dataset.len), 0);
+  const WRITE_MS = 2300; // the pen's whole run, shared by length
+  const WORD_GAP_X = 790; // strokes left of this are "Suhail", the rest "Fatani"
+  lenis?.stop();
+
+  let done = false;
+  const finish = () => {
+    if (done) return;
+    done = true;
+    root.classList.remove('intro-on');
+    introEl.remove();
+    lenis?.start();
+    try { sessionStorage.setItem('intro-seen', '1'); } catch (e) {}
+  };
+
+  const tl = createTimeline({ onComplete: finish });
+  tl.add(sigEl, { opacity: [0, 1], duration: 300, ease: 'outQuad' }, 0);
+  let t = 200;
+  let firstWordEnd = 0;
+  paths.forEach((p) => {
+    const d = Math.max(70, (WRITE_MS * Number(p.dataset.len)) / total);
+    tl.add(p, { strokeDashoffset: [1, 0], duration: d, ease: 'inOutSine' }, t);
+    t += d + 24; // a short pen lift between strokes
+    if (Number(p.dataset.x) < WORD_GAP_X) firstWordEnd = t;
+  });
+  // Dot each i once its word is written
+  if (dots[0]) tl.add(dots[0], { scale: [0, 1], duration: 260, ease: 'outBack(2)' }, firstWordEnd);
+  if (dots[1]) tl.add(dots[1], { scale: [0, 1], duration: 260, ease: 'outBack(2)' }, t);
+  t += 260;
+
+  // Hold, then the name lifts away and the black screen rises off the page
+  const exitAt = t + 450;
+  tl.add(sigEl, { opacity: [1, 0], y: [0, -14], scale: [1, 0.97], filter: ['blur(0px)', 'blur(8px)'], duration: 620, ease: 'inQuad' }, exitAt);
+  tl.add(introEl, { y: ['0%', '-100%'], duration: 950, ease: 'inOutQuart', onBegin: startPage }, exitAt + 380);
+
+  // Skip on any intent to move on
+  const skip = () => {
+    if (done) return;
+    tl.pause();
+    startPage();
+    animate(introEl, { opacity: [1, 0], duration: 360, ease: 'outQuad', onComplete: finish });
+  };
+  ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach((ev) => window.addEventListener(ev, skip, { once: true, passive: true }));
+  setTimeout(() => { if (!done) skip(); }, 9000); // never leave someone stuck behind it
+} else {
+  startPage();
 }
 
 /* ---------- Rotating role, inside a Figma-style selection box ---------- */

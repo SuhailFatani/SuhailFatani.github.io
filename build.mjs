@@ -68,9 +68,16 @@ const ghBlock = `
           <div class="gh-legend">Less <i class="gh-l0"></i><i class="gh-l1"></i><i class="gh-l2"></i><i class="gh-l3"></i><i class="gh-l4"></i> More</div>
         </div>`;
 
+// Intro: his handwritten name, as strokes in writing order (from data/signature.json)
+const sig = JSON.parse(readFileSync('data/signature.json', 'utf8'));
+const sigPaths = sig.strokes.map((t) => `<path d="${t.d}" pathLength="1" data-len="${t.len}" data-x="${t.x}"/>`).join('');
+const sigDots = sig.dots.map((c) => `<circle cx="${c.x}" cy="${c.y}" r="${c.r}"/>`).join('');
+const introSvg = `<svg class="sig" viewBox="0 0 ${sig.w} ${sig.h}" role="img" aria-label="Suhail Fatani, handwritten"><g fill="none" stroke="#fff" stroke-width="${sig.stroke}" stroke-linecap="round" stroke-linejoin="round">${sigPaths}</g><g fill="#fff">${sigDots}</g></svg>`;
+
 const html = readFileSync('index.html', 'utf8');
 const out = html
   .replace(/<!--sprite:start-->[\s\S]*?<!--sprite:end-->/, `<!--sprite:start-->${sprite}<!--sprite:end-->`)
-  .replace(/<!--gh:start-->[\s\S]*?<!--gh:end-->/, `<!--gh:start-->${ghBlock}\n        <!--gh:end-->`);
+  .replace(/<!--gh:start-->[\s\S]*?<!--gh:end-->/, `<!--gh:start-->${ghBlock}\n        <!--gh:end-->`)
+  .replace(/<!--intro:start-->[\s\S]*?<!--intro:end-->/, `<!--intro:start-->${introSvg}<!--intro:end-->`);
 writeFileSync('index.html', out);
 console.log(`built js/main.js, icon sprite, GitHub grid (${gh.total} contributions, ${activeDays} active days)`);
