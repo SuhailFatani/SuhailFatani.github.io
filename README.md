@@ -1,22 +1,29 @@
 # Suhail Fatani — portfolio
 
-Plain static site: HTML + one CSS file. No build step, free to host.
+Static one-page site. No framework; deploys free on GitHub Pages.
 
-## Structure
+## Files
 
 ```
-index.html            Home: hero, selected work, about, contact
-work/project-1.html   Case study template (copy it per project)
-css/site.css          All styles; design tokens at the top
-assets/               Images: assets/<project>/cover.png, etc.
-.nojekyll             Tells GitHub Pages to serve files as they are
+index.html     All content (hero, projects, experience, education, tools, contact)
+css/site.css   All styles; tokens at the top, dark and light themes
+src/main.js    Motion source: anime.js (reveal, rotating role, banner cursor) + Lenis smooth scroll
+js/main.js     Built bundle of src/main.js (generated, do not edit)
+fonts/         Self-hosted Inter 400/500 and Instrument Serif italic
+assets/        CV PDF, photo, project images
+build.mjs      Bundles the JS (only the anime.js parts used) and writes the icon sprite into index.html
 ```
 
-## Add a project
+## Edit
 
-1. Copy `work/project-1.html` to `work/<project-name>.html` and fill it in.
-2. Put its images in `assets/<project-name>/`.
-3. In `index.html`, point one `.work-card` at the new page and replace `<div class="slot">…</div>` with `<img src="assets/<project-name>/cover.png" alt="…">`.
+- Text: edit `index.html` directly.
+- Motion: edit `src/main.js`, then `npm install` (once) and `npm run build`.
+- Your photo: put `assets/avatar.jpg` (square, 256×256) and swap the `.avatar` div for the `<img>` noted in index.html.
+
+## Performance
+
+6 requests, ~110 KB compressed in total: HTML, one CSS, one JS bundle (~27 KB gz), three font files.
+No layout shift; motion is paused when off screen and turned off for people who prefer reduced motion.
 
 ## Hosting (zero cost)
 
@@ -25,8 +32,6 @@ GitHub Pages, from the repo `SuhailFatani.github.io` → https://suhailfatani.gi
 ```bash
 gh repo create SuhailFatani.github.io --public --source=. --push
 ```
-
-Every later `git push` updates the live site within about a minute.
 
 ## Custom domain (optional, paid)
 
