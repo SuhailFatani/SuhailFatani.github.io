@@ -213,7 +213,7 @@ if (!reduceMotion) {
   }
 }
 
-/* ---------- Films: loops play only while on screen; the main film plays on click ---------- */
+/* ---------- Films: they play only while on screen ---------- */
 const loops = [...document.querySelectorAll('video[data-autoplay]')];
 if (!reduceMotion) {
   const vio = new IntersectionObserver((entries) => {
@@ -227,13 +227,15 @@ if (!reduceMotion) {
   loops.forEach((v) => { v.controls = true; });
 }
 
-document.querySelectorAll('.film-main').forEach((fig) => {
-  const v = fig.querySelector('video');
-  const btn = fig.querySelector('.film-play');
-  v.controls = false; // native controls appear once it plays
-  btn?.addEventListener('click', () => { v.play(); });
-  v.addEventListener('play', () => { fig.classList.add('is-playing'); v.controls = true; });
-  v.addEventListener('pause', () => { if (!v.seeking) fig.classList.remove('is-playing'); });
+// The intro plays muted; the Sound button turns its audio on and off
+document.querySelectorAll('.film-sound').forEach((btn) => {
+  const v = btn.closest('.film-frame').querySelector('video');
+  btn.addEventListener('click', () => {
+    v.muted = !v.muted;
+    if (!v.muted) { v.currentTime = 0; v.play().catch(() => {}); }
+    btn.setAttribute('aria-pressed', String(!v.muted));
+    btn.setAttribute('aria-label', v.muted ? 'Turn sound on' : 'Turn sound off');
+  });
 });
 
 // On narrow screens the grid scrolls sideways: open it on the latest months
