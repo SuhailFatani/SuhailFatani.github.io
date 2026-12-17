@@ -41,7 +41,7 @@
   --line-2: rgb(255 255 255 / 0.14);
   --text: #fafafa;
   --text-2: #a3a3a3;
-  --text-3: #7c7c7c;
+  --text-3: #8a8a8a;
   --dock: rgb(28 28 28 / 0.72);
   --paper: #ededeb;
   --paper-ink: #1a1a1a;
@@ -82,6 +82,7 @@ body {
 }
 
 a { color: inherit; text-decoration: none; }
+p, li { text-wrap: pretty; }
 h1, h2, h3, p, ul, ol { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 img { display: block; max-width: 100%; }
@@ -173,12 +174,12 @@ img { display: block; max-width: 100%; }
 .cursor {
   position: absolute; left: 0; top: 0;
   display: flex; align-items: flex-start; gap: var(--sp-2);
-  color: #f97316; pointer-events: none;
+  color: #ea580c; pointer-events: none;
   transform: translate(68%, 140px);
 }
 .cursor span {
   margin-top: var(--sp-12); padding: var(--sp-2) var(--sp-6);
-  border-radius: var(--r-6); background: #f97316; color: #fff;
+  border-radius: var(--r-6); background: #c2410c; color: #fff;
   font-size: var(--fs-12); font-weight: 500;
 }
 
@@ -269,7 +270,7 @@ img { display: block; max-width: 100%; }
 .btn .i { width: 16px; height: 16px; }
 .btn:active { transform: scale(0.97); }
 .btn-primary {
-  background: linear-gradient(180deg, var(--blue-2), var(--blue));
+  background: linear-gradient(180deg, var(--blue), #1d4ed8);
   color: #fff;
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), 0 4px 16px rgb(37 99 235 / 0.28);
 }
