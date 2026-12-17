@@ -397,7 +397,8 @@ code { font-family: var(--mono); font-size: 0.9em; padding: 0 var(--sp-4); borde
 .tower-frame iframe { display: block; width: 100%; border: 0; height: 640px; transform-origin: 0 0; transition: height 240ms var(--ease); }
 .sample-note { grid-column: 1 / -1; color: var(--text-3); font-size: var(--fs-12); text-align: right; margin-top: calc(var(--sp-16) * -1); }
 
-.projects { margin-top: var(--sp-40); }
+.shot { margin: 0; border-radius: var(--r-12); overflow: hidden; border: 1px solid var(--line-2); background: #fafafa; }
+.shot img { display: block; width: 100%; height: auto; }
 
 /* ==================================================================
    Motion (videos)

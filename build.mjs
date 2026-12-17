@@ -16,7 +16,7 @@ await build({
 });
 
 // UI icons (Lucide, stroke) and brand icons (Simple Icons, fill)
-const lucide = ['house', 'folder-open', 'briefcase', 'file-text', 'mail', 'sun', 'moon', 'clapperboard', 'play', 'git-pull-request', 'bot', 'layers',
+const lucide = ['house', 'folder-open', 'briefcase', 'file-text', 'mail', 'sun', 'moon', 'clapperboard', 'play', 'git-pull-request', 'bot', 'layers', 'search-check',
   'arrow-right', 'arrow-up-right', 'graduation-cap', 'map-pin', 'award'];
 const brands = { figma: si.siFigma, claude: si.siClaude, github: si.siGithub, html5: si.siHtml5, css: si.siCss, google: si.siGoogle };
 
