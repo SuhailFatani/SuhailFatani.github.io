@@ -106,7 +106,7 @@ const startPage = () => {
 };
 
 /* ---------- Intro: the name is written by hand on black, then the page appears ----------
-   Once per visit (the head script decides before the first paint). A click, key or scroll skips it. */
+   On every load (the head script decides before the first paint). A click, key or scroll skips it. */
 const introEl = document.getElementById('intro');
 if (introEl && root.classList.contains('intro-on')) {
   const sigEl = introEl.querySelector('.sig');
@@ -124,7 +124,6 @@ if (introEl && root.classList.contains('intro-on')) {
     root.classList.remove('intro-on');
     introEl.remove();
     lenis?.start();
-    try { sessionStorage.setItem('intro-seen', '1'); } catch (e) {}
   };
 
   const tl = createTimeline({ onComplete: finish });
