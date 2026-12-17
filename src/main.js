@@ -147,30 +147,6 @@ if (sel && !reduceMotion) {
   }, 2800);
 }
 
-/* ---------- Banner: a cursor working on the canvas ---------- */
-const banner = document.querySelector('.banner');
-const cursor = document.querySelector('.cursor');
-if (banner && cursor && !reduceMotion && matchMedia('(min-width: 681px)').matches) {
-  const bw = () => banner.clientWidth;
-  const tl = createTimeline({ loop: true, autoplay: false })
-    .add(cursor, { x: () => bw() * 0.44 + 150, y: 70, duration: 1400, ease: 'inOutQuart' })
-    .add('.chip-agent', { scale: [1, 0.97, 1], duration: 300, ease: 'outQuad' })
-    .add(cursor, { x: () => bw() * 0.44 + 230, y: 110, duration: 1200, ease: 'inOutQuart' }, '+=500')
-    .add('.chip-finding', { scale: [1, 0.97, 1], duration: 300, ease: 'outQuad' })
-    .add(cursor, { x: () => bw() - 110, y: 172, duration: 1400, ease: 'inOutQuart' }, '+=500')
-    .add('.chip-btn', { scale: [1, 0.94, 1], duration: 320, ease: 'outQuad' })
-    .add(cursor, { x: () => bw() * 0.3, y: 140, duration: 1600, ease: 'inOutQuart' }, '+=700');
-
-  // "Agent is thinking..." dots
-  const dots = createTimeline({ loop: true, autoplay: false })
-    .add('.ellipsis i', { opacity: [0.2, 1, 0.2], duration: 900, delay: stagger(150), ease: 'inOutSine' });
-
-  // Only animate while the banner is on screen
-  new IntersectionObserver(([e]) => {
-    if (e.isIntersecting) { tl.play(); dots.play(); } else { tl.pause(); dots.pause(); }
-  }).observe(banner);
-}
-
 /* ---------- Dock: highlight the section in view ---------- */
 const dockLinks = [...document.querySelectorAll('.dock a[href^="#"]')];
 const sections = dockLinks.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);

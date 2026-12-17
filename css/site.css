@@ -121,67 +121,13 @@ img { display: block; max-width: 100%; }
 
 .banner {
   position: relative;
-  height: 240px;
+  aspect-ratio: 2.4 / 1;
   border-radius: var(--r-16);
   overflow: hidden;
-  background: radial-gradient(120% 140% at 80% 0%, #1b2440 0%, #0f1220 45%, #0b0b0f 100%);
+  background: var(--surface-2);
   border: 1px solid var(--line);
 }
-[data-theme="light"] .banner { background: radial-gradient(120% 140% at 80% 0%, #dfe7ff 0%, #eef1f8 50%, #f6f6f7 100%); }
-
-.banner-grid {
-  position: absolute; inset: 0;
-  background-image:
-    linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 24px 24px;
-  mask-image: radial-gradient(80% 90% at 60% 40%, #000 40%, transparent 100%);
-}
-
-.frame-label {
-  position: absolute; left: 40%; top: 28px;
-  font-size: var(--fs-12); color: var(--blue-2); font-family: var(--mono);
-}
-
-.frame {
-  position: absolute; left: 40%; top: 48px; right: 32px; height: 144px;
-  border: 1px solid var(--blue-2);
-}
-
-.h {
-  position: absolute; width: 8px; height: 8px;
-  background: var(--bg); border: 1px solid var(--blue-2);
-}
-.h-tl { left: -4px; top: -4px; } .h-tr { right: -4px; top: -4px; }
-.h-bl { left: -4px; bottom: -4px; } .h-br { right: -4px; bottom: -4px; }
-
-.chip {
-  position: absolute;
-  display: inline-flex; align-items: center; gap: var(--sp-8);
-  height: 32px; padding: 0 var(--sp-12);
-  border-radius: var(--r-8);
-  font-size: var(--fs-13);
-  background: var(--surface); border: 1px solid var(--line-2); color: var(--text);
-  white-space: nowrap;
-}
-.chip-agent { left: 20px; top: 20px; }
-.chip-finding { left: 64px; top: 64px; }
-.chip-btn { right: 20px; bottom: 20px; background: var(--text); color: var(--bg); border-color: transparent; font-weight: 500; }
-.sev { padding: 0 var(--sp-6); border-radius: var(--r-6); background: rgb(239 68 68 / 0.16); color: #f87171; font-size: var(--fs-12); }
-[data-theme="light"] .sev { color: #b91c1c; }
-.ellipsis i { font-style: normal; display: inline-block; }
-
-.cursor {
-  position: absolute; left: 0; top: 0;
-  display: flex; align-items: flex-start; gap: var(--sp-2);
-  color: #ea580c; pointer-events: none;
-  transform: translate(68%, 140px);
-}
-.cursor span {
-  margin-top: var(--sp-12); padding: var(--sp-2) var(--sp-6);
-  border-radius: var(--r-6); background: #c2410c; color: #fff;
-  font-size: var(--fs-12); font-weight: 500;
-}
+.banner-video { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 .hero-row {
   display: flex; align-items: flex-end; justify-content: space-between;
@@ -239,7 +185,7 @@ img { display: block; max-width: 100%; }
   white-space: nowrap;
   overflow: visible;
 }
-.selection .h { width: 6px; height: 6px; }
+.selection .h { position: absolute; width: 6px; height: 6px; background: var(--bg); border: 1px solid var(--blue-2); }
 .selection .h-tl, .selection .h-bl { left: -3px; }
 .selection .h-tr, .selection .h-br { right: -3px; }
 .selection .h-tl, .selection .h-tr { top: -3px; }
@@ -467,8 +413,6 @@ code { font-family: var(--mono); font-size: 0.9em; padding: 0 var(--sp-4); borde
   margin-top: var(--sp-8); font-size: var(--fs-14);
 }
 .film figcaption .muted { color: var(--text-3); font-variant-numeric: tabular-nums; }
-.film-main { margin-bottom: var(--sp-32); }
-.film-main .film-frame { border-radius: var(--r-16); }
 .films { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--sp-24); }
 .films .film-frame video { transition: transform 600ms var(--ease); }
 .films .film:hover video { transform: scale(1.02); }
@@ -686,10 +630,7 @@ code { font-family: var(--mono); font-size: 0.9em; padding: 0 var(--sp-4); borde
   .gh-lede { margin-top: calc(var(--sp-8) * -1); }
 
   .page { padding: 0 var(--sp-16); }
-  .banner { height: 180px; }
-  .frame { left: 24px; right: 24px; top: 40px; height: 112px; }
-  .frame-label { left: 24px; top: 20px; }
-  .chip-finding, .cursor { display: none; }
+  .banner { aspect-ratio: 2 / 1; }
   .hero-row { margin-top: -48px; padding: 0 var(--sp-8); }
   .avatar { width: 96px; height: 96px; font-size: var(--fs-30); }
   .hire-me { display: none; }
