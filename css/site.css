@@ -467,7 +467,7 @@ code { font-family: var(--mono); font-size: 0.9em; padding: 0 var(--sp-4); borde
 /* ==================================================================
    Certifications
    ================================================================== */
-.certs { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--sp-16); }
+.certs { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-16); }
 .cert {
   display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-16);
   padding: var(--sp-16); text-align: left; font: inherit; color: inherit;
