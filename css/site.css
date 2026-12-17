@@ -361,9 +361,9 @@ code { font-family: var(--mono); font-size: 0.9em; padding: 0 var(--sp-4); borde
 .stats dt { color: var(--text-3); font-size: var(--fs-13); }
 .stats dd { margin: var(--sp-4) 0 0; font-size: var(--fs-30); font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 
-/* Design system: live components on a stage, in their own frame (rendered at 720, scaled below) */
-.ds-frame { border-radius: var(--r-16); overflow: hidden; border: 1px solid var(--line-2); background: #1048f0; }
-.ds-frame iframe { display: block; width: 100%; height: 440px; border: 0; transform-origin: 0 0; }
+/* Design system: the repo's banner */
+.ds-banner { margin: 0; border-radius: var(--r-16); overflow: hidden; border: 1px solid var(--line-2); background: #1048f0; }
+.ds-banner img { display: block; width: 100%; height: auto; }
 
 /* Tower: a real page built with the design system, in its own frame */
 .feature-stack { grid-template-columns: 1fr; }
