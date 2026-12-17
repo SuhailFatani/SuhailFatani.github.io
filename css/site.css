@@ -67,6 +67,8 @@
    ================================================================== */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
+/* Nothing may widen the page sideways (it makes phones wobble while scrolling) */
+html, body { overflow-x: clip; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 
@@ -599,6 +601,9 @@ code { font-family: var(--mono); font-size: 0.9em; padding: 0 var(--sp-4); borde
    Small screens
    ================================================================== */
 @media (max-width: 680px) {
+  .section-head { flex-direction: column; align-items: flex-start; gap: var(--sp-6); }
+  .socials { row-gap: var(--sp-12); }
+  .location { flex-basis: 100%; }
   .feature { grid-template-columns: 1fr; padding: var(--sp-16); gap: var(--sp-24); }
   .stats, .gh-stats { grid-template-columns: repeat(2, 1fr); row-gap: var(--sp-16); }
   .stats div:nth-child(3), .gh-stats > div:nth-child(3) { border-left: 0; padding-left: 0; }

@@ -74,10 +74,17 @@ const sigPaths = sig.strokes.map((t) => `<path d="${t.d}" pathLength="1" data-le
 const sigDots = sig.dots.map((c) => `<circle cx="${c.x}" cy="${c.y}" r="${c.r}"/>`).join('');
 const introSvg = `<svg class="sig" viewBox="0 0 ${sig.w} ${sig.h}" role="img" aria-label="Suhail Fatani, handwritten"><g fill="none" stroke="#fff" stroke-width="${sig.stroke}" stroke-linecap="round" stroke-linejoin="round">${sigPaths}</g><g fill="#fff">${sigDots}</g></svg>`;
 
+// Version the CSS and JS links by their content, so a visitor gets the new files right after a push
+import { createHash } from 'node:crypto';
+const ver = (f) => createHash('sha256').update(readFileSync(f)).digest('hex').slice(0, 10);
+const cssV = ver('css/site.css'), jsV = ver('js/main.js');
+
 const html = readFileSync('index.html', 'utf8');
 const out = html
   .replace(/<!--sprite:start-->[\s\S]*?<!--sprite:end-->/, `<!--sprite:start-->${sprite}<!--sprite:end-->`)
   .replace(/<!--gh:start-->[\s\S]*?<!--gh:end-->/, `<!--gh:start-->${ghBlock}\n        <!--gh:end-->`)
-  .replace(/<!--intro:start-->[\s\S]*?<!--intro:end-->/, `<!--intro:start-->${introSvg}<!--intro:end-->`);
+  .replace(/<!--intro:start-->[\s\S]*?<!--intro:end-->/, `<!--intro:start-->${introSvg}<!--intro:end-->`)
+  .replace(/href="css\/site\.css(\?v=[^"]*)?"/, `href="css/site.css?v=${cssV}"`)
+  .replace(/src="js\/main\.js(\?v=[^"]*)?"/, `src="js/main.js?v=${jsV}"`);
 writeFileSync('index.html', out);
 console.log(`built js/main.js, icon sprite, GitHub grid (${gh.total} contributions, ${activeDays} active days)`);

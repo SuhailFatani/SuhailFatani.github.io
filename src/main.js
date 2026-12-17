@@ -168,10 +168,17 @@ if (sel && !reduceMotion) {
   let i = 0;
 
   // Measure a word's width without showing it
-  const probe = textEl.cloneNode();
-  Object.assign(probe.style, { position: 'absolute', visibility: 'hidden', whiteSpace: 'nowrap' });
-  sel.appendChild(probe);
-  const widthOf = (w) => { probe.textContent = w; return probe.getBoundingClientRect().width; };
+  // Measure a word in a hidden copy, then take the copy out again: left in the page, a long word
+  // in it would stick past the screen edge and make the whole page scroll sideways on phones.
+  const widthOf = (w) => {
+    const probe = textEl.cloneNode();
+    Object.assign(probe.style, { position: 'absolute', left: '0', top: '0', visibility: 'hidden', whiteSpace: 'nowrap', width: 'auto' });
+    probe.textContent = w;
+    sel.appendChild(probe);
+    const width = probe.getBoundingClientRect().width;
+    probe.remove();
+    return width;
+  };
 
   // Split a word into letter spans (built with DOM methods, no HTML strings)
   const setChars = (w) => {
