@@ -271,7 +271,7 @@ const certViewer = document.querySelector('.cert-viewer');
 document.querySelectorAll('.cert[data-img]').forEach((card) => {
   const thumb = document.createElement('img');
   thumb.className = 'cert-thumb';
-  thumb.src = card.dataset.img;
+  thumb.src = card.dataset.thumb || card.dataset.img;
   thumb.alt = '';
   thumb.loading = 'lazy';
   card.prepend(thumb);

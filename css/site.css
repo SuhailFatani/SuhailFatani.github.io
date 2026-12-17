@@ -488,7 +488,7 @@ code { font-family: var(--mono); font-size: 0.9em; padding: 0 var(--sp-4); borde
 /* ==================================================================
    Certifications
    ================================================================== */
-.certs { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-16); }
+.certs { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--sp-16); }
 .cert {
   display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-16);
   padding: var(--sp-16); text-align: left; font: inherit; color: inherit;
@@ -498,7 +498,7 @@ code { font-family: var(--mono); font-size: 0.9em; padding: 0 var(--sp-4); borde
 }
 .cert[data-img] { cursor: zoom-in; }
 .cert[data-img]:hover { border-color: var(--line-2); transform: translateY(-2px); }
-.cert-thumb { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-8); border: 1px solid var(--line); }
+.cert-thumb { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; border-radius: var(--r-8); border: 1px solid var(--line); background: #fff; }
 .cert-mark {
   width: 40px; height: 40px; border-radius: var(--r-12);
   display: grid; place-items: center;
