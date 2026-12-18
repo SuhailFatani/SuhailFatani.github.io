@@ -7,17 +7,34 @@
   <meta name="description" content="Suhail Fatani is an AI Product Designer at Nua, the team behind Shax, an autonomous AI agent for penetration testing. He built Nua's agent-first design system and ships his designs with AI coding agents.">
   <meta name="theme-color" content="#0a0a0a">
 
-  <meta property="og:title" content="Suhail Fatani — AI Product Designer">
-  <meta property="og:description" content="I design flows in Figma, then build them in the product with AI coding agents.">
+  <link rel="canonical" href="https://suhailfatani.github.io/">
+
+  <!-- Link preview (WhatsApp, LinkedIn, Slack, X) -->
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://suhailfatani.github.io/assets/avatar.jpg">
+  <meta property="og:site_name" content="Suhail Fatani">
+  <meta property="og:url" content="https://suhailfatani.github.io/">
+  <meta property="og:title" content="Suhail Fatani — AI Product Designer">
+  <meta property="og:description" content="AI Product Designer at Nua. I design products in Figma and build them with AI coding agents.">
+  <meta property="og:image" content="https://suhailfatani.github.io/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Suhail Fatani, AI Product Designer at Nua">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Suhail Fatani — AI Product Designer">
+  <meta name="twitter:description" content="AI Product Designer at Nua. I design products in Figma and build them with AI coding agents.">
+  <meta name="twitter:image" content="https://suhailfatani.github.io/assets/og.jpg">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <!-- Who this page is about, for search engines -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Suhail Fatani","jobTitle":"AI Product Designer","worksFor":{"@type":"Organization","name":"Nua"},"address":{"@type":"PostalAddress","addressLocality":"Riyadh","addressCountry":"SA"},"url":"https://suhailfatani.github.io/","image":"https://suhailfatani.github.io/assets/avatar.jpg","sameAs":["https://www.linkedin.com/in/suhail-fatani"]}
+  </script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0a'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='18' fill='%23fafafa'%3ES%3C/text%3E%3C/svg%3E">
 
   <!-- Fonts are self-hosted; the two used above the fold load first -->
   <link rel="preload" href="fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/site.css?v=024249009f">
+  <link rel="stylesheet" href="css/site.css?v=91745fa204">
 
   <!-- Apply the saved theme before first paint, so the page never flashes -->
   <script>
@@ -30,7 +47,7 @@
       setTimeout(function () { if (!window.__animReady) d.classList.remove('js'); }, 2500);
     })(document.documentElement);
   </script>
-  <script type="module" src="js/main.js?v=8153571857"></script>
+  <script type="module" src="js/main.js?v=ab16f45d6b"></script>
 </head>
 <body>
   <!--sprite:start--><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-house" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
@@ -82,16 +99,19 @@
 
     <!-- ============ HERO ============ -->
     <section class="hero" id="top">
-      <!-- Banner: the intro film -->
-      <div class="banner">
-        <video class="banner-video" data-autoplay src="assets/video/intro.mp4" poster="assets/video/intro.jpg" preload="auto" muted loop playsinline width="900" height="498" aria-label="Intro film: Hi, I'm Suhail, your creative partner"></video>
-      </div>
-
-      <div class="hero-row">
-        <div class="avatar-wrap">
-          <img class="avatar" src="assets/avatar.jpg?v=6c9e9c176c" alt="Suhail Fatani" width="112" height="112" fetchpriority="high">
+      <!-- Banner and photo overlap, so they fade in as one group -->
+      <div class="hero-media">
+        <!-- Banner: the intro film -->
+        <div class="banner">
+          <video class="banner-video" data-autoplay src="assets/video/intro.mp4" poster="assets/video/intro.jpg" preload="auto" muted loop playsinline width="900" height="498" aria-label="Intro film: Hi, I'm Suhail, your creative partner"></video>
         </div>
-        <span class="status-pill"><span class="dot"></span>Open to opportunities</span>
+
+        <div class="hero-row">
+          <div class="avatar-wrap">
+            <img class="avatar" src="assets/avatar.jpg?v=6c9e9c176c" alt="Suhail Fatani" width="112" height="112" fetchpriority="high">
+          </div>
+          <span class="status-pill"><span class="dot"></span>Open to opportunities</span>
+        </div>
       </div>
 
       <h1 class="name reveal">Suhail Fatani

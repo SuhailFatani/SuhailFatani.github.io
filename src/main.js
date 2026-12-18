@@ -94,8 +94,9 @@ const startPage = () => {
   pageStarted = true;
   if (reduceMotion) { all.forEach((el) => { el.style.opacity = 1; }); return; }
   // Hero: banner and avatar first, then the text block
-  animate('.banner', { opacity: [0, 1], scale: [1.03, 1], filter: ['blur(6px)', 'blur(0px)'], duration: 1000, ease: 'outQuart' });
-  animate('.hero-row', { opacity: [0, 1], y: [16, 0], duration: 800, delay: 180, ease: 'outQuart' });
+  // The banner and the photo overlap, so they fade as one group; the banner settles inside it
+  animate('.hero-media', { opacity: [0, 1], y: [16, 0], duration: 900, ease: 'outQuart' });
+  animate('.banner', { scale: [1.03, 1], filter: ['blur(6px)', 'blur(0px)'], duration: 1000, ease: 'outQuart' });
   const io = new IntersectionObserver((entries) => {
     const batch = entries.filter((e) => e.isIntersecting).map((e) => e.target);
     if (!batch.length) return;
