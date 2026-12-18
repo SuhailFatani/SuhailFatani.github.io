@@ -214,9 +214,8 @@ img { display: block; max-width: 100%; }
 .btn-primary {
   background: var(--blue);
   color: #fff;
-  box-shadow: 0 4px 12px rgb(21 93 252 / 0.24);
 }
-.btn-primary:hover { background: var(--blue-hover); box-shadow: 0 6px 16px rgb(21 93 252 / 0.32); }
+.btn-primary:hover { background: var(--blue-hover); }
 .btn-primary .i { transition: transform var(--dur) var(--ease); }
 .btn-primary:hover .i { transform: translateX(2px); }
 .btn-ghost { background: var(--surface-2); border: 1px solid var(--line); }
