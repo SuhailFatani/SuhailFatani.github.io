@@ -28,7 +28,10 @@
 
   /* Nua Design System v3: primary blue-600, hover blue-700; --blue-2 is the link/highlight blue per theme */
   --blue: #155dfc;
-  --blue-hover: #1447e6;
+  --primary-from: #2f7bff;        /* nua-blue-500 */
+  --primary-to: #0c4eff;          /* nua-blue-600 */
+  --primary-hover-from: #0c4eff;  /* nua-blue-600 */
+  --primary-hover-to: #0043ff;    /* nua-blue-700 */
   --green: #22c55e;
   --red: #ef4444;
 }
@@ -44,6 +47,7 @@
   --text-2: #a1a1a1;
   --text-3: #8f8f8f;
   --blue-2: #51a2ff;
+  --ring: #51a2ff;     /* blue-400 in dark */
   --dock: rgb(28 28 28 / 0.72);
   --paper: #ededeb;
   --paper-ink: #1a1a1a;
@@ -60,6 +64,7 @@
   --text-2: #525252;
   --text-3: #6b6b6b;
   --blue-2: #155dfc;
+  --ring: #2b7fff;     /* blue-500 in light */
   --dock: rgb(255 255 255 / 0.72);
   --paper: #f4f4f2;
   --paper-ink: #1a1a1a;
@@ -202,22 +207,29 @@ img { display: block; max-width: 100%; }
 
 .actions { display: flex; flex-wrap: wrap; gap: var(--sp-12); margin-top: var(--sp-24); }
 
+/* Buttons, as Nua Design System v3 builds them (ui/button.tsx): 36 tall, 12 side padding, radius 8,
+   14 medium, 6 between icon and label, a 1px transparent border, colors change on hover and nothing moves.
+   Primary fills with a top-to-bottom gradient; hover moves both stops one step darker. */
 .btn {
-  display: inline-flex; align-items: center; gap: var(--sp-8);
-  height: 40px; padding: 0 var(--sp-16);
-  border-radius: var(--r-8);
-  font-size: var(--fs-14); font-weight: 500; white-space: nowrap;
-  transition: transform var(--dur) var(--ease), background-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 36px; padding: 0 var(--sp-12);
+  border-radius: var(--r-8); border: 1px solid transparent;
+  font-size: var(--fs-14); font-weight: 500; white-space: nowrap; user-select: none;
+  transition: color var(--dur) var(--ease), background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
 }
-.btn .i { width: 16px; height: 16px; }
-.btn:active { transform: scale(0.97); }
+.btn .i { width: 16px; height: 16px; flex-shrink: 0; pointer-events: none; }
+/* The design system's focus ring: a 1px ring and a soft 4px halo of the same blue */
+.btn:focus-visible {
+  outline: 2px solid transparent;
+  border-color: var(--ring);
+  box-shadow: 0 0 0 1px var(--ring), 0 0 0 4px color-mix(in oklab, var(--ring) 24%, transparent);
+}
 .btn-primary {
-  background: var(--blue);
+  background-image: linear-gradient(to bottom, var(--primary-from), var(--primary-to));
   color: #fff;
 }
-.btn-primary:hover { background: var(--blue-hover); }
-.btn-primary .i { transition: transform var(--dur) var(--ease); }
-.btn-primary:hover .i { transform: translateX(2px); }
+.btn-primary:hover { background-image: linear-gradient(to bottom, var(--primary-hover-from), var(--primary-hover-to)); }
 .btn-ghost { background: var(--surface-2); border: 1px solid var(--line); }
 .btn-ghost:hover { background: var(--surface); border-color: var(--line-2); }
 
